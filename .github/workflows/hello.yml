@@ -1,0 +1,20 @@
+name: Hello CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Say hello
+        run: echo "Hello from GitHub Actions"
+      - name: Show where we are
+        run: |
+          echo "Commit:    $GITHUB_SHA"
+          echo "Branch:    $GITHUB_REF_NAME"
+          echo "Pushed by: $GITHUB_ACTOR"
+          whoami; pwd; ls -la
+          cat /etc/os-release | head -2
